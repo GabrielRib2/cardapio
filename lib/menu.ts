@@ -37,7 +37,7 @@ export type Category = {
 
 export const categories: Category[] = [
   { id: 'promocoes', name: 'Promoções' },
-  { id: 'burgers', name: 'Burgers' },
+  { id: 'burgers', name: 'Almoço' },
   { id: 'acompanhamentos', name: 'Acompanhamentos' },
   { id: 'bebidas', name: 'Bebidas' },
   { id: 'sobremesas', name: 'Sobremesas' },
