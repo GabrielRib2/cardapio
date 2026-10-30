@@ -72,6 +72,37 @@ const burgerAddons: OptionGroup = {
   ],
 }
 
+const proteins: OptionGroup = {
+  id: 'proteinas',
+  title: 'Escolha as proteínas',
+  required: true,
+  type: 'multiple',
+  options: [
+    { id: 'bife', label: 'Bife acebolado', price: 0 },
+    { id: 'frango-grelhado', label: 'Frango grelhado', price: 0 },
+    { id: 'frango-frito', label: 'Frango frito', price: 0 },
+    { id: 'linguica', label: 'Linguiça toscana', price: 0 },
+    { id: 'carne-panela', label: 'Carne de panela', price: 0 },
+    { id: 'peixe', label: 'Filé de peixe empanado', price: 0 },
+    { id: 'ovo', label: 'Ovo frito', price: 0 },
+  ],
+}
+
+const lunchExtras: OptionGroup = {
+  id: 'extras-almoco',
+  title: 'Adicionais',
+  description: 'Escolha até 3 opções',
+  required: false,
+  type: 'multiple',
+  max: 3,
+  options: [
+    { id: 'batata', label: 'Porção de batata frita', price: 6 },
+    { id: 'banana', label: 'Banana à milanesa', price: 4 },
+    { id: 'ovo-extra', label: 'Ovo extra', price: 3 },
+    { id: 'vinagrete', label: 'Vinagrete', price: 2 },
+  ],
+}
+
 const drinkChoice: OptionGroup = {
   id: 'bebida',
   title: 'Escolha sua bebida',
@@ -153,66 +184,30 @@ export const products: Product[] = [
     groups: [burgerAddons],
   },
   {
-    id: 'classico',
+    id: 'quentinha-grande',
     categoryId: 'burgers',
-    name: 'Brasa Clássico',
-    description: 'Blend 150g, cheddar, alface, tomate e maionese da casa.',
+    name: 'Quentinha Grande',
+    description: 'Arroz, feijão, guarnições e até 3 proteínas à sua escolha.',
     longDescription:
-      'Blend bovino de 150g grelhado na brasa, cheddar inglês, alface americana, tomate fresco e maionese da casa no pão brioche selado na manteiga.',
-    price: 32.9,
-    image: '/images/classic-burger.png',
+      'Quentinha caprichada com arroz branco, feijão, farofa, salada fresca e guarnição do dia. Escolha até 3 proteínas para montar o seu almoço.',
+    price: 28.9,
+    image: '/images/quentinha-grande.png',
     badges: ['popular'],
     serves: 'Serve 1 pessoa',
-    groups: [doneness, burgerAddons],
+    groups: [{ ...proteins, description: 'Escolha até 3 opções', max: 3 }, lunchExtras],
   },
   {
-    id: 'smash-duplo',
+    id: 'quentinha-media',
     categoryId: 'burgers',
-    name: 'Smash Duplo',
-    description: 'Dois smash 90g, american cheese, picles e molho especial.',
+    name: 'Quentinha Média',
+    description: 'Arroz, feijão, guarnições e até 2 proteínas à sua escolha.',
     longDescription:
-      'Duas carnes smash de 90g bem seladas na chapa, american cheese derretido, picles, cebola caramelizada e molho especial no pão de batata.',
-    price: 34.9,
-    image: '/images/smash-burger.png',
-    badges: ['popular'],
+      'Quentinha com arroz branco, feijão, farofa, salada fresca e guarnição do dia. Escolha até 2 proteínas para montar o seu almoço.',
+    price: 22.9,
+    image: '/images/quentinha-media.png',
+    badges: [],
     serves: 'Serve 1 pessoa',
-    groups: [burgerAddons],
-  },
-  {
-    id: 'bacon-supremo',
-    categoryId: 'burgers',
-    name: 'Bacon Supremo',
-    description: 'Blend 180g, bacon crocante, cheddar, onion rings e barbecue.',
-    longDescription:
-      'Blend bovino de 180g, fatias generosas de bacon crocante, cheddar, onion rings empanados e barbecue defumado no pão com gergelim.',
-    price: 42.9,
-    image: '/images/bacon-burger.png',
-    badges: ['new'],
-    serves: 'Serve 1 pessoa',
-    groups: [doneness, burgerAddons],
-  },
-  {
-    id: 'veggie',
-    categoryId: 'burgers',
-    name: 'Veggie da Horta',
-    description: 'Burger de grão-de-bico, abacate, rúcula e tomate.',
-    longDescription:
-      'Hambúrguer artesanal de grão-de-bico e especiarias, abacate amassado, rúcula, tomate e maionese verde no pão integral. 100% vegetal.',
-    price: 31.9,
-    image: '/images/veggie-burger.png',
-    badges: ['veggie'],
-    serves: 'Serve 1 pessoa',
-    groups: [
-      {
-        ...burgerAddons,
-        options: burgerAddons.options.filter((o) => ['cebola'].includes(o.id)).concat([
-          { id: 'abacate', label: 'Abacate extra', price: 4 },
-          { id: 'queijo-vegano', label: 'Queijo vegano', price: 5 },
-        ]),
-        description: 'Escolha até 3 opções',
-        max: 3,
-      },
-    ],
+    groups: [{ ...proteins, description: 'Escolha até 2 opções', max: 2 }, lunchExtras],
   },
   {
     id: 'batata-rustica',
