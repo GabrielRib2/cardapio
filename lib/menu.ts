@@ -116,32 +116,6 @@ const drinkChoice: OptionGroup = {
   ],
 }
 
-const sauces: OptionGroup = {
-  id: 'molhos',
-  title: 'Molhos',
-  description: 'Escolha até 2 opções',
-  required: false,
-  type: 'multiple',
-  max: 2,
-  options: [
-    { id: 'maionese', label: 'Maionese da casa', price: 2 },
-    { id: 'barbecue', label: 'Barbecue defumado', price: 2 },
-    { id: 'cheddar', label: 'Cheddar cremoso', price: 4 },
-  ],
-}
-
-const sideSize: OptionGroup = {
-  id: 'tamanho',
-  title: 'Tamanho',
-  description: 'Escolha 1 opção',
-  required: true,
-  type: 'single',
-  options: [
-    { id: 'p', label: 'Individual', price: 0 },
-    { id: 'g', label: 'Para dividir', price: 8 },
-  ],
-}
-
 const iceCream: OptionGroup = {
   id: 'extras',
   title: 'Extras',
@@ -210,28 +184,30 @@ export const products: Product[] = [
     groups: [{ ...proteins, description: 'Escolha até 2 opções', max: 2 }, lunchExtras],
   },
   {
-    id: 'batata-rustica',
+    id: 'lasanha-frango',
     categoryId: 'acompanhamentos',
-    name: 'Batata Rústica',
-    description: 'Batatas com casca, alecrim e flor de sal.',
+    name: 'Lasanha de Frango',
+    description: 'Frango desfiado, molho branco e queijo gratinado. Serve 1 pessoa.',
     longDescription:
-      'Batatas cortadas à mão com casca, fritas em duas etapas para ficarem crocantes por fora e macias por dentro, finalizadas com alecrim e flor de sal.',
-    price: 16.9,
-    image: '/images/fries.png',
+      'Camadas de massa fresca recheadas com frango desfiado temperado e molho branco cremoso, finalizadas com queijo gratinado no forno. Porção individual, serve 1 pessoa.',
+    price: 24.9,
+    image: '/images/lasanha-frango.png',
     badges: ['popular'],
-    groups: [sideSize, sauces],
+    serves: 'Serve 1 pessoa',
+    groups: [],
   },
   {
-    id: 'onion-rings',
+    id: 'panqueca-carne',
     categoryId: 'acompanhamentos',
-    name: 'Onion Rings',
-    description: 'Anéis de cebola empanados na cerveja com molho ranch.',
+    name: 'Panqueca de Carne',
+    description: 'Recheada com carne moída, molho de tomate e queijo. Serve 1 pessoa.',
     longDescription:
-      'Anéis de cebola empanados em massa de cerveja artesanal, super crocantes, servidos com molho ranch da casa.',
-    price: 18.9,
-    image: '/images/onion-rings.png',
+      'Panquecas caseiras recheadas com carne moída bem temperada, cobertas com molho de tomate artesanal e queijo derretido. Porção individual, serve 1 pessoa.',
+    price: 22.9,
+    image: '/images/panqueca-carne.png',
     badges: [],
-    groups: [sideSize, sauces],
+    serves: 'Serve 1 pessoa',
+    groups: [],
   },
   {
     id: 'refrigerante',
