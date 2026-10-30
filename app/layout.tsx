@@ -11,9 +11,9 @@ const bricolage = Bricolage_Grotesque({
 })
 
 export const metadata: Metadata = {
-  title: 'Brasa Burger Co. — Cardápio e Delivery',
+  title: 'Restaurante Santos Dumont — Cardápio e Delivery',
   description:
-    'Peça hambúrgueres artesanais, acompanhamentos, bebidas e sobremesas da Brasa Burger Co. com entrega rápida.',
+    'Peça hambúrgueres artesanais, acompanhamentos, bebidas e sobremesas do Restaurante Santos Dumont com entrega rápida.',
   generator: 'v0.app',
   icons: {
     icon: [

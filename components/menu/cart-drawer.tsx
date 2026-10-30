@@ -50,7 +50,7 @@ export function CartDrawer({ open, onOpenChange }: Props) {
           </SheetClose>
           <div>
             <SheetTitle className="font-display text-lg font-extrabold">Sua sacola</SheetTitle>
-            <SheetDescription className="text-xs">Brasa Burger Co.</SheetDescription>
+            <SheetDescription className="text-xs">Restaurante Santos Dumont</SheetDescription>
           </div>
           {items.length > 0 && (
             <button

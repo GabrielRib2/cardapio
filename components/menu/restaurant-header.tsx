@@ -1,20 +1,23 @@
-import { Bike, Clock, Flame, MapPin, Star } from 'lucide-react'
+import Image from 'next/image'
+import { Bike, Clock, MapPin, Star } from 'lucide-react'
 import { DELIVERY_FEE, formatBRL } from '@/lib/menu'
 
 export function RestaurantHeader() {
   return (
     <header className="px-4 pt-5 pb-4">
       <div className="flex items-center gap-3">
-        <div
-          className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-secondary text-primary"
-          aria-hidden="true"
-        >
-          <Flame className="size-7" strokeWidth={2.5} />
-        </div>
+        <Image
+          src="/images/logo-santos-dumont.png"
+          alt="Logo Restaurante Santos Dumont"
+          width={64}
+          height={64}
+          priority
+          className="size-16 shrink-0 rounded-2xl object-cover ring-1 ring-border"
+        />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="font-display text-2xl leading-tight font-extrabold tracking-tight text-balance">
-              Brasa Burger Co.
+              Restaurante Santos Dumont
             </h1>
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
