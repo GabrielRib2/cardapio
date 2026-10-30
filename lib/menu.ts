@@ -10,6 +10,7 @@ export type OptionGroup = {
   description?: string
   required: boolean
   type: 'single' | 'multiple'
+  priceMode?: 'fixed'
   max?: number
   options: Option[]
 }
@@ -125,6 +126,33 @@ const iceCream: OptionGroup = {
   options: [
     { id: 'bola', label: 'Bola extra de sorvete', price: 5 },
     { id: 'calda', label: 'Calda de chocolate extra', price: 3 },
+  ],
+}
+
+const doceDeLeiteSizes: OptionGroup = {
+  id: 'tamanho',
+  title: 'Escolha o tamanho',
+  description: 'Escolha 1 opção',
+  required: true,
+  type: 'single',
+  priceMode: 'fixed',
+  options: [
+    { id: 'pequeno', label: 'Pequeno', price: 4 },
+    { id: 'medio', label: 'Médio', price: 6 },
+    { id: 'grande', label: 'Grande', price: 13 },
+  ],
+}
+
+const tortaFlavors: OptionGroup = {
+  id: 'sabor',
+  title: 'Escolha o sabor',
+  description: 'Escolha 1 opção',
+  required: true,
+  type: 'single',
+  options: [
+    { id: 'chocolate', label: 'Chocolate', price: 0 },
+    { id: 'limao', label: 'Limão', price: 0 },
+    { id: 'morango', label: 'Morango', price: 0 },
   ],
 }
 
@@ -259,28 +287,26 @@ export const products: Product[] = [
     groups: [iceCream],
   },
   {
-    id: 'brownie',
+    id: 'doce-de-leite',
     categoryId: 'sobremesas',
-    name: 'Brownie com Sorvete',
-    description: 'Brownie quentinho com sorvete de baunilha e calda.',
-    longDescription:
-      'Brownie de chocolate meio amargo servido quentinho com uma bola de sorvete de baunilha e calda de chocolate.',
-    price: 22.9,
+    name: 'Doce de Leite',
+    description: 'Doce de leite disponível em três tamanhos.',
+    longDescription: 'Doce de leite cremoso. Escolha entre os tamanhos pequeno, médio e grande.',
+    price: 4,
     image: '/images/brownie.png',
-    badges: ['popular'],
-    groups: [iceCream],
+    badges: [],
+    groups: [doceDeLeiteSizes],
   },
   {
-    id: 'petit-gateau',
+    id: 'torta',
     categoryId: 'sobremesas',
-    name: 'Petit Gâteau',
-    description: 'Bolinho de chocolate com recheio cremoso e sorvete.',
-    longDescription:
-      'Bolinho de chocolate com centro cremoso e derretido, acompanhado de sorvete de baunilha e morangos frescos.',
-    price: 24.9,
+    name: 'Torta',
+    description: 'Fatia de torta por R$ 15,00. Escolha entre chocolate, limão e morango.',
+    longDescription: 'Fatia de torta por R$ 15,00, disponível nos sabores chocolate, limão e morango.',
+    price: 15,
     image: '/images/petit-gateau.png',
     badges: [],
-    groups: [iceCream],
+    groups: [tortaFlavors],
   },
 ]
 

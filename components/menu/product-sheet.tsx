@@ -40,11 +40,15 @@ function ProductDetails({ product, onAdded }: { product: Product; onAdded: () =>
   const [showErrors, setShowErrors] = useState(false)
   const groupRefs = useRef<Record<string, HTMLFieldSetElement | null>>({})
 
-  const addonsTotal = product.groups.reduce((sum, group) => {
+  const priceAdjustment = product.groups.reduce((sum, group) => {
     const chosen = selections[group.id] ?? []
+    if (group.priceMode === 'fixed') {
+      const option = group.options.find((o) => chosen.includes(o.id))
+      return sum + (option ? option.price - product.price : 0)
+    }
     return sum + group.options.filter((o) => chosen.includes(o.id)).reduce((s, o) => s + o.price, 0)
   }, 0)
-  const unitPrice = product.price + addonsTotal
+  const unitPrice = product.price + priceAdjustment
   const total = unitPrice * quantity
 
   const missing = product.groups.filter((g) => g.required && !(selections[g.id]?.length > 0))
@@ -70,7 +74,13 @@ function ProductDetails({ product, onAdded }: { product: Product; onAdded: () =>
     const details = product.groups.flatMap((group) =>
       group.options
         .filter((o) => selections[group.id]?.includes(o.id))
-        .map((o) => (o.price > 0 ? `${o.label} (+${formatBRL(o.price)})` : o.label)),
+        .map((o) =>
+          group.priceMode === 'fixed'
+            ? o.label
+            : o.price > 0
+              ? `${o.label} (+${formatBRL(o.price)})`
+              : o.label,
+        ),
     )
     const trimmedNotes = notes.trim()
     const key = [product.id, ...details, trimmedNotes].join('|')
@@ -270,7 +280,9 @@ function OptionGroupField({ ref, group, productId, selected, invalid, onToggle }
                   <span className="block text-sm font-medium">{option.label}</span>
                   {option.price > 0 && (
                     <span className="block text-sm text-muted-foreground">
-                      + {formatBRL(option.price)}
+                      {group.priceMode === 'fixed'
+                        ? formatBRL(option.price)
+                        : `+ ${formatBRL(option.price)}`}
                     </span>
                   )}
                 </span>
