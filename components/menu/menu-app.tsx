@@ -39,7 +39,8 @@ function Menu() {
         category,
         items: products.filter(
           (p) =>
-            p.categoryId === category.id &&
+            (p.categoryId === category.id ||
+              p.additionalCategoryIds?.includes(category.id)) &&
             (!q || normalize(`${p.name} ${p.description}`).includes(q)),
         ),
       }))

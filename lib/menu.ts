@@ -20,6 +20,7 @@ export type Badge = 'popular' | 'discount' | 'new' | 'veggie'
 export type Product = {
   id: string
   categoryId: string
+  additionalCategoryIds?: string[]
   name: string
   description: string
   longDescription: string
@@ -113,19 +114,7 @@ const drinkChoice: OptionGroup = {
   options: [
     { id: 'coca', label: 'Refrigerante cola 350ml', price: 0 },
     { id: 'guarana', label: 'Guaraná 350ml', price: 0 },
-    { id: 'limonada', label: 'Limonada suíça 400ml', price: 3 },
-  ],
-}
-
-const iceCream: OptionGroup = {
-  id: 'extras',
-  title: 'Extras',
-  required: false,
-  type: 'multiple',
-  max: 2,
-  options: [
-    { id: 'bola', label: 'Bola extra de sorvete', price: 5 },
-    { id: 'calda', label: 'Calda de chocolate extra', price: 3 },
+    { id: 'suco-goiaba-500ml', label: 'Suco 500ml', price: 3 },
   ],
 }
 
@@ -158,36 +147,9 @@ const tortaFlavors: OptionGroup = {
 
 export const products: Product[] = [
   {
-    id: 'combo-classico',
-    categoryId: 'promocoes',
-    name: 'Combo Clássico',
-    description: 'Burger clássico, batata rústica e bebida à sua escolha.',
-    longDescription:
-      'Nosso burger clássico de 150g com cheddar, alface, tomate e maionese da casa no pão brioche, acompanhado de batata rústica individual e uma bebida gelada.',
-    price: 39.9,
-    originalPrice: 52.9,
-    image: '/images/combo.png',
-    badges: ['discount', 'popular'],
-    serves: 'Serve 1 pessoa',
-    groups: [doneness, drinkChoice, burgerAddons],
-  },
-  {
-    id: 'smash-duplo-promo',
-    categoryId: 'promocoes',
-    name: 'Smash Duplo do Dia',
-    description: 'Dois smash de 90g, american cheese, picles e cebola.',
-    longDescription:
-      'Duas carnes smash de 90g bem seladas na chapa, american cheese derretido, picles, cebola caramelizada e molho especial no pão de batata. Só hoje com preço especial.',
-    price: 27.9,
-    originalPrice: 34.9,
-    image: '/images/smash-burger.png',
-    badges: ['discount'],
-    serves: 'Serve 1 pessoa',
-    groups: [burgerAddons],
-  },
-  {
     id: 'quentinha-grande',
     categoryId: 'burgers',
+    additionalCategoryIds: ['promocoes'],
     name: 'Quentinha Grande',
     description: 'Arroz, feijão, guarnições e até 3 proteínas à sua escolha.',
     longDescription:
@@ -201,11 +163,12 @@ export const products: Product[] = [
   {
     id: 'quentinha-media',
     categoryId: 'burgers',
+    additionalCategoryIds: ['promocoes'],
     name: 'Quentinha Média',
     description: 'Arroz, feijão, guarnições e até 2 proteínas à sua escolha.',
     longDescription:
       'Quentinha com arroz branco, feijão, farofa, salada fresca e guarnição do dia. Escolha até 2 proteínas para montar o seu almoço.',
-    price: 22.9,
+    price: 25.9,
     image: '/images/quentinha-media.png',
     badges: [],
     serves: 'Serve 1 pessoa',
@@ -218,8 +181,8 @@ export const products: Product[] = [
     description: 'Frango desfiado, molho branco e queijo gratinado. Serve 1 pessoa.',
     longDescription:
       'Camadas de massa fresca recheadas com frango desfiado temperado e molho branco cremoso, finalizadas com queijo gratinado no forno. Porção individual, serve 1 pessoa.',
-    price: 24.9,
-    image: '/images/lasanha-frango.png',
+    price: 14.9,
+    image: '/images/lasanha-frango.jpg',
     badges: ['popular'],
     serves: 'Serve 1 pessoa',
     groups: [],
@@ -231,8 +194,8 @@ export const products: Product[] = [
     description: 'Recheada com carne moída, molho de tomate e queijo. Serve 1 pessoa.',
     longDescription:
       'Panquecas caseiras recheadas com carne moída bem temperada, cobertas com molho de tomate artesanal e queijo derretido. Porção individual, serve 1 pessoa.',
-    price: 22.9,
-    image: '/images/panqueca-carne.png',
+    price: 14.9,
+    image: '/images/panqueca-carne.jpg',
     badges: [],
     serves: 'Serve 1 pessoa',
     groups: [],
@@ -244,7 +207,7 @@ export const products: Product[] = [
     description: 'Lata 350ml bem gelada.',
     longDescription: 'Refrigerante em lata de 350ml, servido bem gelado.',
     price: 7.5,
-    image: '/images/soda.png',
+    image: '/images/refrigerante-lata.jpg',
     badges: [],
     groups: [
       {
@@ -262,29 +225,16 @@ export const products: Product[] = [
     ],
   },
   {
-    id: 'limonada',
+    id: 'suco-goiaba-500ml',
     categoryId: 'bebidas',
-    name: 'Limonada Suíça',
-    description: 'Limão, leite condensado e gelo. 400ml.',
+    name: 'Suco 500ml',
+    description: 'Suco de goiaba gelado. 500ml.',
     longDescription:
-      'Clássica limonada suíça batida com limão taiti inteiro, leite condensado e muito gelo. Copo de 400ml.',
-    price: 12.9,
-    image: '/images/lemonade.png',
+      'Suco de goiaba servido gelado em copo de 500ml.',
+    price: 9,
+    image: '/images/suco-goiaba.jpg',
     badges: [],
     groups: [],
-  },
-  {
-    id: 'milkshake',
-    categoryId: 'bebidas',
-    name: 'Milkshake de Chocolate',
-    description: 'Sorvete cremoso, chocolate belga e chantilly. 400ml.',
-    longDescription:
-      'Milkshake cremoso de sorvete de baunilha batido com chocolate belga, finalizado com chantilly e calda de chocolate. Copo de 400ml.',
-    price: 21.9,
-    originalPrice: 25.9,
-    image: '/images/milkshake.png',
-    badges: ['discount'],
-    groups: [iceCream],
   },
   {
     id: 'doce-de-leite',
@@ -293,18 +243,18 @@ export const products: Product[] = [
     description: 'Doce de leite disponível em três tamanhos.',
     longDescription: 'Doce de leite cremoso. Escolha entre os tamanhos pequeno, médio e grande.',
     price: 4,
-    image: '/images/brownie.png',
+    image: '/images/doce-de-leite.jpg',
     badges: [],
     groups: [doceDeLeiteSizes],
   },
   {
     id: 'torta',
     categoryId: 'sobremesas',
-    name: 'Torta',
+    name: 'Fatia de Trota',
     description: 'Fatia de torta por R$ 15,00. Escolha entre chocolate, limão e morango.',
     longDescription: 'Fatia de torta por R$ 15,00, disponível nos sabores chocolate, limão e morango.',
     price: 15,
-    image: '/images/petit-gateau.png',
+    image: '/images/torta-doce.jpg',
     badges: [],
     groups: [tortaFlavors],
   },
