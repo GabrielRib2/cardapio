@@ -250,7 +250,7 @@ export const products: Product[] = [
   {
     id: 'torta',
     categoryId: 'sobremesas',
-    name: 'Fatia de Trota',
+    name: 'Fatia de Torta',
     description: 'Fatia de torta por R$ 15,00. Escolha entre chocolate, limão e morango.',
     longDescription: 'Fatia de torta por R$ 15,00, disponível nos sabores chocolate, limão e morango.',
     price: 15,
